@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b18">
+  <title>Happy New Year 2027, Meenakshi &amp; Khusi ✨</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #070b18;
+      --purple: #160c2e;
+      --gold: #f5c96a;
+      --gold-soft: #ffe8a3;
+      --rose: #ff7eb6;
+      --cream: #fff8ea;
+      --border: rgba(245, 201, 106, .35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(91, 47, 139, .5), transparent 55%),
+        linear-gradient(160deg, #160c2e, var(--navy) 62%);
+      font: 400 16px/1.65 "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    button, a { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 32px, 760px);
+      margin-inline: auto;
+      padding: 28px 0 84px;
+    }
+
+    .hero {
+      padding: clamp(42px, 10vw, 82px) 12px 30px;
+      text-align: center;
+    }
+
+    .eyebrow, .section-tag {
+      color: var(--gold);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(245, 201, 106, .08);
+    }
+
+    h1, h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      text-wrap: balance;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      color: var(--gold-soft);
+      font-size: clamp(2.6rem, 11vw, 5rem);
+      line-height: 1.06;
+      text-shadow: 0 0 28px rgba(245, 201, 106, .23);
+    }
+
+    .hero p {
+      max-width: 510px;
+      margin: 0 auto;
+      color: rgba(255, 248, 234, .8);
+      font-size: clamp(.95rem, 3.8vw, 1.08rem);
+    }
+
+    .sparkle { color: var(--rose); }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: min(100%, 430px);
+      margin: 28px auto 0;
+    }
+
+    .time-box {
+      padding: 13px 5px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, .055);
+    }
+
+    .time-num {
+      display: block;
+      color: var(--gold-soft);
+      font: 700 clamp(1.4rem, 6vw, 2rem)/1 "Playfair Display", Georgia, serif;
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 7px;
+      color: rgba(255, 248, 234, .65);
+      font-size: .62rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .section { margin-top: 55px; }
+
+    .section-header {
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .section-tag { display: block; margin-bottom: 5px; }
+
+    h2 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(1.7rem, 7vw, 2.25rem);
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      margin: 7px auto 0;
+      color: rgba(255, 248, 234, .7);
+      font-size: .9rem;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 20px 14px;
+      padding: 4px 5px;
+    }
+
+    .polaroid {
+      position: relative;
+      padding: 8px 8px 13px;
+      border-radius: 4px;
+      background: #fffdf8;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, .45);
+      cursor: zoom-in;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .polaroid::before {
+      position: absolute;
+      z-index: 1;
+      top: -8px;
+      left: 50%;
+      width: 48px;
+      height: 15px;
+      border-radius: 2px;
+      background: rgba(255, 224, 178, .62);
+      content: "";
+      transform: translateX(-50%) rotate(-2deg);
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.7deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.6deg); }
+
+    .polaroid:hover, .polaroid:focus-visible {
+      z-index: 2;
+      outline: none;
+      box-shadow: 0 16px 34px rgba(245, 201, 106, .3);
+      transform: scale(1.035) rotate(0);
+    }
+
+    .polaroid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 2px;
+      background: #1a1528;
+      object-fit: cover;
+    }
+
+    .polaroid-caption {
+      margin: 8px 3px 0;
+      color: #2b1d36;
+      font: 500 1.2rem/1.1 "Caveat", cursive;
+      text-align: center;
+    }
+
+    .song-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .055);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, .28);
+    }
+
+    .song-card iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background: #090812;
+    }
+
+    .song-note {
+      margin: 0;
+      padding: 12px 16px 15px;
+      color: rgba(255, 248, 234, .75);
+      font-size: .84rem;
+      text-align: center;
+    }
+
+    .song-link {
+      display: inline-block;
+      margin: 0 0 16px;
+      color: var(--gold-soft);
+      font-size: .88rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .closing {
+      margin: 52px 0 4px;
+      color: var(--gold-soft);
+      font: 500 clamp(1.5rem, 6vw, 2.1rem)/1.2 "Caveat", cursive;
+      text-align: center;
+    }
+
+    .lightbox {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(5, 7, 15, .94);
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      display: block;
+      max-width: min(92vw, 620px);
+      max-height: 84vh;
+      border: 9px solid #fffdf8;
+      border-bottom-width: 30px;
+      border-radius: 4px;
+      object-fit: contain;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .7);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--gold-soft);
+      background: rgba(15, 11, 35, .9);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .start-screen {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, #24164b, #070b18 82%);
+      text-align: center;
+      transition: opacity .55s ease, visibility .55s ease;
+    }
+
+    .start-screen.hidden {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .start-content { max-width: 420px; }
+
+    .start-content h2 { margin: 10px 0; }
+
+    .start-content p {
+      margin: 0 auto 23px;
+      color: rgba(255, 248, 234, .75);
+    }
+
+    .start-button {
+      padding: 13px 27px;
+      border: 0;
+      border-radius: 999px;
+      color: #140b24;
+      background: linear-gradient(135deg, #f5c96a, #e09f3e);
+      box-shadow: 0 10px 28px rgba(245, 201, 106, .32);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .start-button:active { transform: scale(.97); }
+
+    @media (max-width: 420px) {
+      .page { width: min(100% - 24px, 760px); }
+      .polaroid-grid { gap: 16px 10px; padding-inline: 2px; }
+      .polaroid { padding: 7px 7px 11px; }
+      .polaroid-caption { font-size: 1.08rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="start-screen" id="startScreen">
+    <div class="start-content">
+      <span class="eyebrow">A little surprise for you</span>
+      <h2>For Meenakshi &amp; Khusi <span class="sparkle">✨</span></h2>
+      <p>Open your New Year surprise and relive some favorite moments.</p>
+      <button class="start-button" id="openSurprise" type="button">Open your surprise</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <span class="eyebrow">A new year, a million memories</span>
+      <h1>Happy New Year<br>2027, Meenakshi &amp; Khusi <span class="sparkle">✨</span></h1>
+      <p>May this year bring you all the joy, laughter, and beautiful little moments you deserve. Here’s to making many more memories together.</p>
+      <div class="countdown" aria-label="Countdown to New Year 2027">
+        <div class="time-box"><span class="time-num" id="days">00</span><span class="time-label">Days</span></div>
+        <div class="time-box"><span class="time-num" id="hours">00</span><span class="time-label">Hours</span></div>
+        <div class="time-box"><span class="time-num" id="minutes">00</span><span class="time-label">Minutes</span></div>
+        <div class="time-box"><span class="time-num" id="seconds">00</span><span class="time-label">Seconds</span></div>
+      </div>
+    </header>
+
+    <section class="section" id="memories">
+      <div class="section-header">
+        <span class="section-tag">Little moments, big memories</span>
+        <h2>Our photo corner</h2>
+        <p class="section-sub">Tap a photo to see it up close.</p>
+      </div>
+      <div class="polaroid-grid">
+        <figure class="polaroid" tabindex="0">
+          <img src="images/mb1.jpg" alt="A smiling close-up portrait" loading="lazy">
+          <figcaption class="polaroid-caption">That lovely smile ✨</figcaption>
+        </figure>
+        <figure class="polaroid" tabindex="0">
+          <img src="images/mb2.jpg" alt="A playful close-up portrait" loading="lazy">
+          <figcaption class="polaroid-caption">A little moment of magic 💖</figcaption>
+        </figure>
+        <figure class="polaroid" tabindex="0">
+          <img src="images/mb3.jpg" alt="A sweet playful moment" loading="lazy">
+          <figcaption class="polaroid-caption">My favorite kind of mischief</figcaption>
+        </figure>
+        <figure class="polaroid" tabindex="0">
+          <img src="images/mb4.jpg" alt="A colorful day out" loading="lazy">
+          <figcaption class="polaroid-caption">You make every day brighter 🌸</figcaption>
+        </figure>
+        <figure class="polaroid" tabindex="0">
+          <img src="images/mb5.jpg" alt="A lovely outdoor portrait" loading="lazy">
+          <figcaption class="polaroid-caption">One for the memory book</figcaption>
+        </figure>
+        <figure class="polaroid" tabindex="0">
+          <img src="images/mb6.jpg" alt="A portrait in a bright pink outfit" loading="lazy">
+          <figcaption class="polaroid-caption">Beautiful, inside and out 💛</figcaption>
+        </figure>
+        <figure class="polaroid" tabindex="0">
+          <img src="images/mb7.jpg" alt="A close-up smiling portrait" loading="lazy">
+          <figcaption class="polaroid-caption">Here’s to more moments together ✨</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="song">
+      <div class="section-header">
+        <span class="section-tag">A song for you</span>
+        <h2>Hareya <span class="sparkle">♪</span></h2>
+        <p class="section-sub">Press play whenever you’re ready to listen.</p>
+      </div>
+      <div class="song-card">
+        <iframe
+          src="https://www.youtube.com/embed/ElZfdU54Cp8"
+          title="Hareya on YouTube"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+        <p class="song-note">A little soundtrack for your New Year memories ✨</p>
+      </div>
+      <p class="section-header"><a class="song-link" href="https://www.youtube.com/watch?v=ElZfdU54Cp8" target="_blank" rel="noopener noreferrer">Open Hareya on YouTube</a></p>
+    </section>
+
+    <p class="closing">Wishing you a year full of love and laughter 💛</p>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photo">
+    <button class="lightbox-close" id="closeLightbox" type="button" aria-label="Close photo">×</button>
+    <img id="lightboxImage" alt="">
+  </div>
+
+  <script>
+    const startScreen = document.getElementById("startScreen");
+    document.getElementById("openSurprise").addEventListener("click", () => {
+      startScreen.classList.add("hidden");
+    });
+
+    const countdownNodes = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
+
+    function updateCountdown() {
+      const remaining = Math.max(0, new Date(2027, 0, 1).getTime() - Date.now());
+      const seconds = Math.floor(remaining / 1000);
+      countdownNodes.days.textContent = String(Math.floor(seconds / 86400)).padStart(2, "0");
+      countdownNodes.hours.textContent = String(Math.floor(seconds / 3600) % 24).padStart(2, "0");
+      countdownNodes.minutes.textContent = String(Math.floor(seconds / 60) % 60).padStart(2, "0");
+      countdownNodes.seconds.textContent = String(seconds % 60).padStart(2, "0");
+    }
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    function openLightbox(image) {
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      lightbox.classList.add("open");
+      document.getElementById("closeLightbox").focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightboxImage.removeAttribute("src");
+    }
+
+    document.querySelectorAll(".polaroid").forEach((card) => {
+      const image = card.querySelector("img");
+      card.addEventListener("click", () => openLightbox(image));
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(image);
+        }
+      });
+    });
+
+    document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeLightbox();
+    });
+  </script>
+</body>
+</html>
